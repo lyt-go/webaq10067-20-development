@@ -253,3 +253,14 @@ h2 {
 }
 .status-legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 10px; font-size: 12px; color: var(--muted); }
 .legend-item { background: #eef2f7; border-radius: 999px; padding: 2px 10px; }
+
+/* index.html 中挂载 Vue 之前的静态入口导航（图册 / 观测交接） */
+.entry-nav {
+  display: flex;
+  gap: 18px;
+  padding: 10px 20px;
+  background: #173c32;
+  font-size: 13px;
+}
+.entry-nav a { color: #d5e4db; text-decoration: none; }
+.entry-nav a:hover { color: #fff; }

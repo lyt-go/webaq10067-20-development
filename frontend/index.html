@@ -5,7 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>性能剖析分析台</title>
   </head>
-  <body><nav><a href="/desk.html">查阅路线图册</a></nav>
+  <body>
+    <nav class="entry-nav">
+      <a href="/desk.html" data-testid="nav-desk-album">查阅路线图册</a>
+      <a href="/handoff" data-testid="nav-handoff-static">只读观测交接</a>
+    </nav>
     <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>

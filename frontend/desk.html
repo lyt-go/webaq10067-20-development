@@ -1,3 +1,52 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>现场路线图册</title></head>
-<body><nav><a href="/">返回工作台</a></nav><main><h1>现场路线图册</h1><p>北岭步道 · 三段观察路线</p><button id="open">查看沿线剖面</button><section id="profile" aria-live="polite"></section></main><script type="module" src="./desk.js"></script></body></html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>现场路线图册</title>
+    <style>
+      body { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; background: #f2f5f0; color: #192e27; margin: 0; }
+      nav { display: flex; gap: 16px; padding: 14px 24px; background: #173c32; }
+      nav a { color: #d5e4db; text-decoration: none; font-size: 14px; }
+      nav a:hover { color: #fff; }
+      main { max-width: 860px; margin: 0 auto; padding: 28px 24px 60px; }
+      h1 { margin: 0 0 6px; font-size: 28px; }
+      .subtitle { color: #50665e; margin: 0 0 20px; }
+      .card { background: #fff; border: 1px solid #cfdbd5; border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+      .card h2 { font-size: 17px; margin: 0 0 10px; color: #173c32; }
+      #open { min-height: 40px; border: 1px solid #175849; background: #175849; color: #fff; border-radius: 6px; padding: 8px 18px; font-size: 14px; cursor: pointer; }
+      #profile ol { margin: 14px 0 0; padding-left: 22px; line-height: 2; font-size: 15px; }
+      #obs-note { font-size: 13px; color: #50665e; margin: 12px 0 0; }
+      .confirm-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+      .confirm-record { border: 1px solid #cfdbd5; border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+      .confirm-record strong { font-size: 14px; }
+      .confirm-record span { font-size: 12px; color: #50665e; }
+      .confirm-empty { font-size: 13px; color: #8a6d3b; background: #fdf6e3; border: 1px dashed #d9c48a; border-radius: 8px; padding: 10px 12px; margin: 0; }
+      .handoff-link { display: inline-block; margin-top: 10px; color: #175849; font-size: 14px; }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="/">返回工作台</a>
+      <a href="/handoff" data-testid="desk-to-handoff">观测交接</a>
+    </nav>
+    <main>
+      <h1>现场路线图册</h1>
+      <p class="subtitle">北岭步道 · 三段观察路线（真实首开与点击观测证据由本页登记）</p>
+
+      <section class="card" data-testid="desk-confirm-panel">
+        <h2>本机工作台报告确认记录</h2>
+        <div id="confirm-records" data-testid="desk-confirm-records"></div>
+      </section>
+
+      <section class="card">
+        <h2>沿线剖面</h2>
+        <button id="open" data-testid="desk-open" type="button">查看沿线剖面</button>
+        <section id="profile" aria-live="polite" data-testid="desk-profile"></section>
+        <p id="obs-note" data-testid="desk-obs-note"></p>
+        <a class="handoff-link" href="/handoff" data-testid="desk-goto-handoff">前往观测交接，选取本轮证据发布只读交接 →</a>
+      </section>
+    </main>
+    <script type="module" src="./desk.js"></script>
+  </body>
+</html>
